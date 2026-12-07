@@ -1,3 +1,5 @@
+import math
+
 def create_graph():
     return {}
 
@@ -6,8 +8,25 @@ def add_node(graph, node):
     if node not in graph:
         graph[node] = {}
 
+def validate_weight(weight):
+    if isinstance(weight, bool) or not isinstance(weight, (int, float)):
+        raise ValueError(f"Ağırlık sayı olmalıdır, verilen: {weight!r}")
+    if not math.isfinite(weight):
+        raise ValueError(f"Ağırlık sonlu bir sayı olmalıdır, verilen: {weight}")
+    if weight < 0:
+        raise ValueError(f"Negatif ağırlık kabul edilmez (gecikme >= 0 olmalı), verilen: {weight}")
+
+def check_node_exists(graph, node):
+    if node not in graph:
+        raise ValueError(
+            f"'{node}' adında bir yönlendirici ağda yok. "
+            f"Mevcut düğümler: {', '.join(get_nodes(graph))}"
+        )
 
 def add_edge(graph, u, v, weight):
+    if u == v:
+        raise ValueError(f"Bir yönlendirici kendine bağlanamaz: {u}")
+    validate_weight(weight)
     add_node(graph, u)
     add_node(graph, v)
     graph[u][v] = weight
