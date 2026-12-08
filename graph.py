@@ -1,3 +1,4 @@
+import random
 import math
 
 def create_graph():
@@ -71,6 +72,30 @@ def is_symmetric(graph):
             if graph[v].get(u) != graph[u][v]:
                 return False
     return True
+
+def generate_random_graph(n, seed=None, extra_edges=None):
+    if isinstance(n, bool) or not isinstance(n, int) or n < 2:
+        raise ValueError(f"Düğüm sayısı en az 2 olan bir tam sayı olmalıdır, verilen: {n!r}")
+
+    rng = random.Random(seed)
+    g = create_graph()
+    nodes = [f"R{i}" for i in range(1, n + 1)]
+    for node in nodes:
+        add_node(g, node)
+
+    for i in range(1, n):
+        j = rng.randrange(i)
+        add_edge(g, nodes[i], nodes[j], rng.randint(1, 10))
+
+    if extra_edges is None:
+        extra_edges = n
+    for _ in range(extra_edges):
+        u, v = rng.sample(nodes, 2)
+        if v not in g[u]:
+            add_edge(g, u, v, rng.randint(1, 10))
+
+    return g
+
 
 if __name__ == "__main__":
     for name, net in [("Örnek ağ", create_sample_network()),
