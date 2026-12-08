@@ -27,3 +27,22 @@ def dijkstra_core(graph, source, target=None):
                 heapq.heappush(queue, (new_dist, v))
 
     return dist, previous
+
+
+
+def build_path(previous, target):
+    path = []
+    node = target
+    while node is not None:
+        path.append(node)
+        node = previous[node]
+    path.reverse()
+    return path
+
+
+
+def dijkstra(graph, source, target):
+    dist, previous = dijkstra_core(graph, source, target)
+    if dist[target] == float("inf"):
+        return [], float("inf")
+    return build_path(previous, target), dist[target]
