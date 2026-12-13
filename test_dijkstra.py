@@ -67,3 +67,4 @@ if hatalar == 0:
     print("Tum testler gecti")
 else:
     print(hatalar, "test basarisiz")
+    raise SystemExit(1)

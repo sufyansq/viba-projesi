@@ -55,6 +55,7 @@ def ask_int(prompt, minimum, maximum):
         return value
 
 
+
 def ask_node(graph, prompt):
     """Düğüm adını (büyük/küçük harf fark etmez) veya listedeki sırayı kabul eder."""
     nodes = get_nodes(graph)
@@ -63,8 +64,15 @@ def ask_node(graph, prompt):
         text = ask(prompt)
         if text.lower() in lookup:
             return lookup[text.lower()]
-        if text.isdigit() and 1 <= int(text) <= len(nodes):
-            return nodes[int(text) - 1]
+
+        if text.isdecimal():
+            try:
+                index = int(text)
+            except ValueError:
+                index = 0
+            if 1 <= index <= len(nodes):
+                return nodes[index - 1]
+
         print(f"Hata: '{text}' adında bir yönlendirici yok. "
               f"Geçerli düğümler: {', '.join(nodes)} (ad veya 1-{len(nodes)} arası sıra no)")
 
